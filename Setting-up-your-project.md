@@ -1,1 +1,72 @@
-TBD
+There are some steps that must be followed in order to set up a project for an AVR microcontroller:
+
+- The `cpu` compiler option must be set to `avr` 
+- The `os` compiler option must be set to `standalone`.
+- A `panicoverride.nim` must be provided, implementing some basic procedures necessary to compile for the standalone target.
+
+Optionally, you may want to:
+- Pass `none` as the `gc` option, if you do not want to deal with dynamic memory. 
+- Otherwise `--gc:arc`, `--gc:orc` and `-d:useMalloc` are not a bad choice.
+
+There is a work in progress effort to provide a tool to automate the creation of a nimble-based project for AVR targets, that will eventually automate this setup.
+ 
+## config.nims
+
+The following is a template config.nims file containing various flags that can be used as a reference to set up a project.
+
+Note that you should pass the `-mmcu` and `-DF_CPU` flags to the c compiler according to the MCU you are using and the clock frequncy that you have set up.
+
+You must also define the symbol `USING_XXX` where `XXX` is the name of the MCU you want to use.
+
+For example, in order to use an ATMega644 MCU, the `USING_ATMEGA664` symbol should be defined in the config.nims file (**NOTE: This syntax could change in the future**).
+
+```nim
+switch("os", "standalone")
+switch("cpu", "avr")
+switch("gc", "none")
+switch("stackTrace", "off")
+switch("lineTrace", "off")
+switch("define", "release")
+switch("define", "USING_ATMEGA328P")
+switch("passC", "-mmcu=atmega328p -DF_CPU=16000000")
+switch("passL", "-mmcu=atmega328p -DF_CPU=16000000")
+switch("nimcache", ".nimcache")
+
+switch("avr.standalone.gcc.options.linker", "-static")
+switch("avr.standalone.gcc.exe", "avr-gcc")
+switch("avr.standalone.gcc.linkerexe", "avr-gcc")
+
+when defined(windows):
+  switch("gcc.options.always", "")
+```
+
+There's currently a bug in nim on windows, when cross-compiling for AVR systems, that requires the following option to be specified:
+
+```nim
+switch("gcc.options.always", "")
+```
+
+## panicoverride.nim
+
+When compiling with `--os:standalone` you must provide a `panicoverride.nim` file.
+
+If you are not going to use echo, you do not need to provide a printf implementation, and the following panicoverride (a modified version of the original from the tests/avr directory within the nim compiler sources) is more than enough:
+
+```nim
+proc exit(code: int) {.importc, header: "<stdlib.h>", cdecl.}
+
+{.push stack_trace: off, profiler:off.}
+
+proc rawoutput(s: string) = discard
+
+proc panic(s: string) =
+  rawoutput(s)
+  exit(1)
+
+{.pop.}
+```
+
+Note that any error caused by a failing bound-check, overflow, etc. will cause a call to the panic proc defined within the panicoverride.nim file. 
+This makes it possible to use the panic proc for diagnostic purposes in debug builds.
+
+Using ```--define:danger``` removes those checks.
