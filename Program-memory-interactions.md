@@ -76,7 +76,7 @@ sendData(testNonInitArr[])
 This works for progmem strings too: dereferencing one will yield an object of array[S, cchar] type:
 ```nim
 sendData(testStr[]) 
-```nim
+```
 
 Progmem arrays can also be indexed, by using an offset as when indexing normal arrays:
 
@@ -86,6 +86,7 @@ sendData(testArr[1])
 sendData(testArr[2])
 sendData(testArr[3])
 ```
+
 Finally, they can also be iterated, which makes them easier and safer to use:
 
 ```nim
