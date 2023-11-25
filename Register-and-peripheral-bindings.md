@@ -75,4 +75,25 @@ The following is the current complete Port API:
 
 ## USART peripheral 
 
-The `avr_io` module exposes a `Usart` type and a thorough series of APIs that can be used to 
+The `avr_io` module exposes a `Usart` type and a thorough series of APIs that can be used to interact with Usart peripherals.
+It also defines a series of Usart objects as constants, depending on the number of peripherals actually available on the specified MCU:
+
+
+```nim
+import avr_io
+
+proc loop = 
+  const baud = baudRate(9600'u32) 
+  usart0.initUart(baud, {}, {txen, rxen}, {ucsz1, ucsz0})
+  portB.asOutputPin(builtinLed)
+  
+  var buf: array[100, cchar]
+  while true:
+    discard usart0.readLine(buf) # Read the data using `buf` as a buffer
+    usart0.sendString(buf)       # Send the 0-terminated string back
+    usart0.sendByte('\n')        # Let us use `\n` as a terminator 
+
+when isMainModule:
+  loop()
+```
+
