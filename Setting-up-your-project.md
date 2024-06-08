@@ -9,6 +9,30 @@ Optionally, you may want to:
 - Otherwise `--gc:arc`, `--gc:orc` and `-d:useMalloc` are not a bad choice.
 
 There is a work in progress effort to provide a tool to automate the creation of a nimble-based project for AVR targets, that will eventually automate this setup.
+
+## using avrman
+
+avrman (avr manager) is a tool you can use to setup nim and c (make or cmake based) avr projects. You can install via:
+
+```bash
+nimble install avrman
+```
+
+And just use it as follows:
+
+```
+avrman init [options] PROJECT_NAME
+
+Options:
+  -m, --mcu         specifies the microcontroller part number
+  -f, --fcpu        specifies the selected frequency
+  -p, --prog        the progstring to use in the flash targets
+  -s, --supported   prints a list of supported microcontroller part numbers
+  -h, --help        shows this help message
+  --cproject        initializes a C project instead of a nim one
+  --cmake           uses CMake instead of plain make; checked only if using 
+                    --cproject 
+```
  
 ## config.nims
 
