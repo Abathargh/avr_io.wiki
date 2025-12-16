@@ -7,23 +7,43 @@ The `progmem` macro allows the user to define a new symbol containing data to be
 Note that if storing objects containing string fields, the `cstring` type must be used, as the `string` type is  currently not supported for progmem objects.
 
 ```nim
-progmem(testFloat, 11.23'f32)             # floats
-progmem(testInt1,  12'u8)                 # 8-bit integers
-progmem(testInt2,  13'u16)                # 16-bit integers
-progmem(testInt3,  14'u32)                # 32-bit integers
-progmem(testStr, "test progmem string\n") # strings
+let
+  testFloat {.progmem.} = 11.23'f32               # like floats
+  testInt1  {.progmem.} = 12'u8                   # 8-bit integers
+  testInt2  {.progmem.} = 13'u16                  # 16-bit integers
+  testInt3  {.progmem.} = 14'u32                  # 32-bit integers
+  testStr   {.progmem.} = "test progmem string\n" # or even strings
+  testArr   {.progmem.} = [116'u8, 101, 115, 116, 32, 97, 114, 114, 97, 121, 10]
 
+
+# Objects can also be stored in program memory.
 type 
   foo = object
     f1: int16
     f2: float32
 
   bar = object
-    b1: bool 
-    b2: cstring 
+    b1: bool
+    b2: cstring # in objects, we must use cstring
 
-progmem(testObj1, foo(f1: 42'i16, f2: 45.67))
-progmem(testObj2, bar(b1: true, b2: "test string in object\n"))
+  foobar = object
+    fb1: bool
+    fb2: foo
+
+  barfoo = object
+    bf1: int
+    bf2: bar
+
+  arr_elem = object
+    i: int
+    f: float
+
+let 
+  testObj1   {.progmem.} = foo(f1: 42'i16, f2: 45.67)
+  testObj2   {.progmem.} = bar(b1: true, b2: "test string in object\n")
+  testObj3   {.progmem.} = foobar(fb1: false, fb2: foo(f1: 21, f2: 77.0))
+  testObj4   {.progmem.} = barfoo(bf1: 69, bf2: bar(b1: false, b2: "inner\n"))
+  testArrObj {.progmem.} = [arr_elem(i: 1, f: 0.1), arr_elem(i: 2, f: 0.2)]
 ```
 
 ### Progmem arrays
