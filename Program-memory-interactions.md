@@ -2,21 +2,23 @@ The `avr_io/progmem` module provides utilities to interact with program memory i
 
 ## Storing data in program memory
 
-The `progmem` macro allows the user to define a new symbol containing data to be allocated in program memory. This can be used to store numbers, strings or any other object there, with the same macro.
-
-Note that if storing objects containing string fields, the `cstring` type must be used, as the `string` type is  currently not supported for progmem objects.
+# The `progmem` macro allows the user to store many kinds of data into program memory. Note that a let statement is required. The type of the data is inferred from the first element when using arrays.
 
 ```nim
 let
-  testFloat {.progmem.} = 11.23'f32               # like floats
+  testFloat {.progmem.} = 11.23'f32               # floats
   testInt1  {.progmem.} = 12'u8                   # 8-bit integers
   testInt2  {.progmem.} = 13'u16                  # 16-bit integers
   testInt3  {.progmem.} = 14'u32                  # 32-bit integers
-  testStr   {.progmem.} = "test progmem string\n" # or even strings
-  testArr   {.progmem.} = [116'u8, 101, 115, 116, 32, 97, 114, 114, 97, 121, 10]
+  testStr   {.progmem.} = "test progmem string\n" # strings
+  testArr   {.progmem.} = [116'u8, 101, 115, 116, # arrays
+                           32, 97, 114, 114, 97, 
+                           121, 10]
+```
 
+Objects can also be stored in program memory:
 
-# Objects can also be stored in program memory.
+```nim
 type 
   foo = object
     f1: int16
@@ -46,20 +48,13 @@ let
   testArrObj {.progmem.} = [arr_elem(i: 1, f: 0.1), arr_elem(i: 2, f: 0.2)]
 ```
 
-### Progmem arrays
-
-The `progmemArray` macro allows the user to define a new symbol containing an array of values to be allocated in program memory. Note that the type of the data is inferred from the first element of the array, as usual.
+You can also reserve a block of program memory of size `size`, containing objects of type `type`, using the `progmem_array(type, size)` macro. This is particularly useful when wanting to embed metadata within your binaries.
 
 ```nim
-progmemArray(testArr, [116'u8, 101, 115, 116, 32, 97, 114, 114, 97, 121, 10])
+progmem_array(testNonInitArr, uint8, 10)
 ```
 
-
-You can also reserve a block of program memory of size `size`, containing objects of type `type`, use the `progmemArray(type, size)` macro. This is particularly useful when wanting to embed metadata within your binaries.
-
-```nim
-progmemArray(testNonInitArr, uint8, 10)
-```
+Note: usage of {.progmem.} are type-checked, and only plain, non-managed value types are accepted by the library.
 
 ## Accessing data stored in program memory
 
