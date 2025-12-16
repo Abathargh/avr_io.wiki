@@ -2,7 +2,7 @@ The `avr_io/progmem` module provides utilities to interact with program memory i
 
 ## Storing data in program memory
 
-# The `progmem` macro allows the user to store many kinds of data into program memory. Note that a let statement is required. The type of the data is inferred from the first element when using arrays.
+The `progmem` macro allows the user to store many kinds of data into program memory. Note that a let statement is required. The type of the data is inferred from the first element when using arrays.
 
 ```nim
 let
