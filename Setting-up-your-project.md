@@ -5,6 +5,7 @@ There are some steps that must be followed in order to set up a project for an A
 - A `panicoverride.nim` must be provided, implementing some basic procedures necessary to compile for the standalone target.
 
 Optionally, you may want to:
+- Use `--stackTrace:off` and `--lineTrace:off` if you're not in at least release mode.
 - Pass `none` as the `gc` option, if you do not want to deal with dynamic memory. 
 - Otherwise `--gc:arc`, `--gc:orc` and `-d:useMalloc` are not a bad choice.
 
