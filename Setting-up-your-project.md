@@ -49,8 +49,6 @@ For example, in order to use an ATMega644 MCU, the `USING_ATMEGA664` symbol shou
 switch("os", "standalone")
 switch("cpu", "avr")
 switch("gc", "none")
-switch("stackTrace", "off")
-switch("lineTrace", "off")
 switch("define", "release")
 switch("define", "USING_ATMEGA328P")
 switch("nimcache", ".nimcache")
