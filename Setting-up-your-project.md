@@ -8,8 +8,6 @@ Optionally, you may want to:
 - Pass `none` as the `gc` option, if you do not want to deal with dynamic memory. 
 - Otherwise `--gc:arc`, `--gc:orc` and `-d:useMalloc` are not a bad choice.
 
-There is a work in progress effort to provide a tool to automate the creation of a nimble-based project for AVR targets, that will eventually automate this setup.
-
 ## using avrman
 
 avrman (avr manager) is a tool you can use to setup nim and c (make or cmake based) avr projects. You can install via:
