@@ -18,18 +18,25 @@ nimble install avrman
 
 And just use it as follows:
 
-```
-avrman init [options] PROJECT_NAME
+```sh
+$ avrman init --help
+Initializes an avr project.
+
+    avrman init [options] PROJECT_NAME
 
 Options:
-  -m, --mcu         specifies the microcontroller part number
   -f, --fcpu        specifies the selected frequency
-  -p, --prog        the progstring to use in the flash targets
+  -m, --mcu         specifies the microcontroller part number
+  -d, --device      specifies the device used to program the microcontroller
+  -l, --license     specifies the license for the nimble project, ignored in
+                    combination with --cproject
+  -p, --programmer  specifies the programmer to use
+  -P, --port        specifies the port to use to program the device
   -s, --supported   prints a list of supported microcontroller part numbers
   -h, --help        shows this help message
   --cproject        initializes a C project instead of a nim one
   --cmake           uses CMake instead of plain make; checked only if using 
-                    --cproject 
+                    --cproject
 ```
  
 ## config.nims
