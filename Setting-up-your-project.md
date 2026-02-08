@@ -38,7 +38,29 @@ Options:
   --cmake           uses CMake instead of plain make; checked only if using 
                     --cproject
 ```
- 
+
+For example, the following command will initialize a project for an ATMega644 
+running at 8KHz, using atmelice as its programmer:
+
+```bash
+avrman init -m:atmega644 -f:8000000 -p:"atmelice" test644
+```
+
+Note that:
+
+- The m/mcu option is required. A complete list of supported microcontrollers 
+can be obtained with the ```-s``` flag.
+- The frequency defaults to 16MHz if not specified.
+- If no prog string is provided, no ```flash*``` nimble targets will be 
+generated.
+
+You can also specify devices, that avrman may know about. In that case it will 
+take care of mostly everything by itself (even port discovery):
+
+```bash
+avrman init --device:uno test_arduino
+```
+
 ## config.nims
 
 The following is a template config.nims file containing various flags that can be used as a reference to set up a project.
