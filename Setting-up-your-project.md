@@ -18,7 +18,7 @@ nimble install avrman
 
 And just use it as follows:
 
-```sh
+```terminal
 $ avrman init --help
 Initializes an avr project.
 
