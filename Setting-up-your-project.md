@@ -116,6 +116,6 @@ proc panic(s: string) =
 Note that any error caused by a failing bound-check, overflow, etc. will cause a call to the panic proc defined within the panicoverride.nim file. 
 This makes it possible to use the panic proc for diagnostic purposes in debug builds.
 
-**NOTE:** as of nim v2.2.6, the languages does not support the full extent of its features within to be used within a panicoverride.nim file, so you cannot directly user avr_io as macros don't work in panicoverride because of this.
-
 Using ```--define:danger``` removes those checks.
+
+**NOTE:** as of nim v2.2.6, the languages does not support the full extent of its features within to be used within a panicoverride.nim file, so you cannot directly user avr_io as macros don't work in panicoverride because of this. Nim v2.3.1 (devel) has a fix for this, which should be readily available in nim v2.4.0 and onwards.
